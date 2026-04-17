@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: heuristic-sanjay-6e5c5719fa-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-2-backstractelb-97c01c-coll-625acd69b6f246cbbea20599f1d952a8/ # e.g. /infallible-naveen-... heuristic-sanjay-6e5c5719fa/
+  scaleTargetRef:
+    name: heuristic-sanjay-6e5c5719fa-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: heuristic-sanjay-6e5c5719fa-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

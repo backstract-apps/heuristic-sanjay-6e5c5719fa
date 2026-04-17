@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: heuristic-sanjay-6e5c5719fa-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: heuristic-sanjay-6e5c5719fa
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
